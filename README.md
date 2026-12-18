@@ -4,6 +4,8 @@ I study mechanical engineering at IIT Delhi and work as a quantitative research 
 
 ## Machine learning
 
+[**452 translations changed. BLEU moved by 0.15.**](https://github.com/dhiraj-satish-bhosale/en-hi-transformer/blob/main/results/research-note.md) I compared two translation checkpoints and revisited why I kept an older chess engine in play. The note includes a paired bootstrap analysis and a chess position you can try before revealing the network’s move.
+
 ### [English to Hindi translation](https://github.com/dhiraj-satish-bhosale/en-hi-transformer)
 
 I trained a 19.7M-parameter Transformer on 1.38 million sentence pairs from the IIT Bombay corpus. Greedy decoding scored **11.95 BLEU** and **37.44 chrF** on all 2,507 test pairs. The repository includes the weights and tokenizers for CPU inference.
