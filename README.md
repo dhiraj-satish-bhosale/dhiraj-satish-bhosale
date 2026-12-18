@@ -1,21 +1,35 @@
 # Dhiraj Bhosale
 
-**Quantitative Research Consultant @ WorldQuant** | B.Tech Mechanical Engineering, IIT Delhi ('28)
+I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant. My public projects cover machine learning on a laptop GPU and quantitative finance.
 
-I work on quantitative research: alpha signal design and backtesting on the WorldQuant BRAIN platform (price-volume, fundamental, options, sentiment and news data across global equities), and research with Prof. Philip Treleaven (UCL) on sentiment and alternative-data signals for Taiwan Top-50 equities.
+## Machine learning on 4 GB of VRAM
 
-My WorldQuant alphas are proprietary and not published here. What is public:
+### [English to Hindi translation](https://github.com/dhiraj-satish-bhosale/en-hi-transformer)
 
-## Selected work
+I trained a 19.7M-parameter Transformer on 1.38 million sentence pairs from the IIT Bombay corpus. Greedy decoding scored **11.95 BLEU** and **37.44 chrF** on all 2,507 test pairs. The repository includes the weights and tokenizers for CPU inference.
 
-- [chess-bot](https://github.com/dhiraj-satish-bhosale/chess-bot) - AlphaZero-style chess engine: SE-ResNet policy/value network trained by self-play RL, PUCT Monte Carlo tree search, UCI interface. ~1900 Elo, plays on Lichess as [@dhirajbhosale](https://lichess.org/@/dhirajbhosale).
-- [Blackrock-Hackathon](https://github.com/dhiraj-satish-bhosale/Blackrock-Hackathon) - Algorithmic trading agent for the BlackRock hackathon at IIT Delhi: EWMA expected returns with cvxpy mean-variance optimization across 50 assets, strict holding-limit and turnover validation layers.
-- [quant-finance-projects](https://github.com/dhiraj-satish-bhosale/quant-finance-projects) - Quant finance notebooks: portfolio optimization, Monte Carlo VaR, valuation analysis, and a 3D Nifty 50 implied-volatility surface built from real NSE options data.
+[Try a translation](https://github.com/dhiraj-satish-bhosale/en-hi-transformer#run-the-model) · [Training curves](https://github.com/dhiraj-satish-bhosale/en-hi-transformer#results) · [Test scores](https://github.com/dhiraj-satish-bhosale/en-hi-transformer/blob/main/results/test.json)
 
-## Toolkit
+### [Chess engine](https://github.com/dhiraj-satish-bhosale/chess-bot)
 
-Python, C++, pandas, NumPy, scikit-learn, XGBoost, PyTorch, cvxpy, Jupyter.
+I combined a neural network with Monte Carlo Tree Search. The bot reached **2145 rapid** on Lichess on 18 December 2026. I kept the earlier model in play after a newer version learned from past losses but failed to improve on unseen mistakes.
 
-## Contact
+[Watch games on Lichess](https://lichess.org/@/dhirajbhosale) · [128 training positions](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/data/positions.csv) · [Model comparisons](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/METHODS.md)
 
-- dhirajbhosle2310@gmail.com
+## Quantitative finance
+
+### [BlackRock Hackathon at IIT Delhi](https://github.com/dhiraj-satish-bhosale/Blackrock-Hackathon)
+
+I built a portfolio optimizer for a 50-asset simulation. It recalculates target weights each tick while enforcing a 30-holding limit and a 30% daily turnover cap. The published run includes the orders and portfolio snapshots.
+
+[Optimizer](https://github.com/dhiraj-satish-bhosale/Blackrock-Hackathon/blob/main/hackathon_agent/optimizer.py) · [Simulation results](https://github.com/dhiraj-satish-bhosale/Blackrock-Hackathon/blob/main/hackathon_agent/results.json)
+
+### [NIFTY 50 implied volatility surface](https://github.com/dhiraj-satish-bhosale/quant-finance-projects/tree/main/nifty-volatility-surface)
+
+I used Brent’s method to solve for implied volatility from traded call prices across four weekly expiries. The surface shows how volatility varies with strike and time to expiry.
+
+[Options data and method](https://github.com/dhiraj-satish-bhosale/quant-finance-projects/blob/main/nifty-volatility-surface/README.md) · [More finance notebooks](https://github.com/dhiraj-satish-bhosale/quant-finance-projects) · [Valuation spreadsheets](https://github.com/dhiraj-satish-bhosale/financial-valuation-projects)
+
+---
+
+[dhirajbhosle2310@gmail.com](mailto:dhirajbhosle2310@gmail.com)
