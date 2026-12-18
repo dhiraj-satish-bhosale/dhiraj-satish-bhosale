@@ -1,8 +1,8 @@
 # Dhiraj Bhosale
 
-I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant. My public projects cover machine learning on a laptop GPU and quantitative finance.
+I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant. My public projects cover machine learning and quantitative finance.
 
-## Machine learning on 4 GB of VRAM
+## Machine learning
 
 ### [English to Hindi translation](https://github.com/dhiraj-satish-bhosale/en-hi-transformer)
 
