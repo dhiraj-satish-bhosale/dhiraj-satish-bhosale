@@ -8,13 +8,13 @@ I study mechanical engineering at IIT Delhi and work as a quantitative research 
 
 I trained a 19.7M-parameter Transformer on 1.38 million sentence pairs from the IIT Bombay corpus. Greedy decoding scored **11.95 BLEU** and **37.44 chrF** on all 2,507 test pairs. The repository includes the weights and tokenizers for CPU inference.
 
-[Try a translation](https://github.com/dhiraj-satish-bhosale/en-hi-transformer#run-the-model) · [Training curves](https://github.com/dhiraj-satish-bhosale/en-hi-transformer#results) · [Test scores](https://github.com/dhiraj-satish-bhosale/en-hi-transformer/blob/main/results/test.json)
+[Translate a sentence](https://en-hi-transformer.streamlit.app/) · [Hugging Face Space](https://huggingface.co/spaces/dhirajbhosale/en-hi-transformer) · [Training curves](https://github.com/dhiraj-satish-bhosale/en-hi-transformer#results) · [Test scores](https://github.com/dhiraj-satish-bhosale/en-hi-transformer/blob/main/results/test.json)
 
 ### [Chess engine](https://github.com/dhiraj-satish-bhosale/chess-bot)
 
 I combined a neural network with Monte Carlo Tree Search. The bot reached **2145 rapid** on Lichess on 18 December 2026. I kept the earlier model in play after a newer version learned from past losses but failed to improve on unseen mistakes.
 
-[Watch games on Lichess](https://lichess.org/@/dhirajbhosale) · [128 training positions](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/data/positions.csv) · [Model comparisons](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/METHODS.md)
+[Try the chess challenge](https://dhiraj-satish-bhosale.github.io/chess-bot/) · [Watch games on Lichess](https://lichess.org/@/dhirajbhosale) · [128 training positions](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/data/positions.csv) · [Model comparisons](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/METHODS.md)
 
 ## Quantitative finance
 
