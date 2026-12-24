@@ -1,6 +1,6 @@
 # Dhiraj Bhosale
 
-I build reinforcement learning environments and test how agents make decisions. I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant.
+I build reinforcement learning environments and test how reliably we measure model behavior. I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant.
 
 ## Reinforcement learning environments
 
@@ -12,9 +12,19 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 
 [Replay a ticket](https://dhiraj-satish-bhosale.github.io/queuebench/) · [Read the experiment](https://github.com/dhiraj-satish-bhosale/queuebench/blob/main/CASE_STUDY.md) · [Run the tests](https://github.com/dhiraj-satish-bhosale/queuebench#reproduce-in-a-clean-checkout)
 
-**Open source** · [Prime Intellect Verifiers PR #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) proposes a fix and regression test for an encoding issue that can silently leave an excluded task in an evaluation.
-
 **Available for contract work** · [Email me](mailto:dhirajbhosle2310@gmail.com) about agent environments, automated graders or evaluation QA. A small pilot can start with one workflow, synthetic cases and a reproducible report on the mistakes the grader catches.
+
+## Open-source work in ML and AI evaluation
+
+[Five ways an evaluation can go wrong](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md) covers the reproductions, tests and limitations behind these pull requests. Each link shows the current review status.
+
+| Project | What the proposed fix checks |
+| --- | --- |
+| [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [JdeRobot BehaviorMetrics #760](https://github.com/JdeRobot/BehaviorMetrics/pull/760) | Empty simulator records should add zero lane invasions to the score and map. |
+| [TorchEval #247](https://github.com/meta-pytorch/torcheval/pull/247) | A translation metric should ignore n-gram orders assigned zero weight. |
+| [Hugging Face Evaluate #940](https://github.com/huggingface/evaluate/pull/940) | Adding the same offset to predictions and targets should preserve R². |
+| [Prime Intellect Verifiers #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) | A UTF-8 byte order mark should have no effect on which tasks run. |
 
 ## Machine learning
 
