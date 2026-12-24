@@ -1,6 +1,20 @@
 # Dhiraj Bhosale
 
-I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant. My public projects cover machine learning and quantitative finance.
+I build reinforcement learning environments and test how agents make decisions. I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant.
+
+## Reinforcement learning environments
+
+### [QueueBench](https://github.com/dhiraj-satish-bhosale/queuebench) · Can an agent get every label right and still mishandle every refund?
+
+A customer has already received a credit. An agent pays again, discovers the earlier credit, then marks the ticket resolved. The label is correct. The extra payment is still there.
+
+I built a Python environment that checks the evidence an agent inspected, the transfers it made and the order of its actions. On **800 synthetic tickets** covering eight scenarios, a deliberately flawed pay-first script passed every label check and failed every full-history check. A tabular Q-learning agent learned to solve all eight scenarios in **3.75 actions on average**, down from five for a script that reads every record.
+
+[Replay a ticket](https://dhiraj-satish-bhosale.github.io/queuebench/) · [Read the experiment](https://github.com/dhiraj-satish-bhosale/queuebench/blob/main/CASE_STUDY.md) · [Run the tests](https://github.com/dhiraj-satish-bhosale/queuebench#reproduce-in-a-clean-checkout)
+
+**Open source** · [Prime Intellect Verifiers PR #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) proposes a fix and regression test for an encoding issue that can silently leave an excluded task in an evaluation.
+
+**Available for contract work** · [Email me](mailto:dhirajbhosle2310@gmail.com) about agent environments, automated graders or evaluation QA. A small pilot can start with one workflow, synthetic cases and a reproducible report on the mistakes the grader catches.
 
 ## Machine learning
 
