@@ -4,6 +4,14 @@ I build reinforcement learning environments and test how reliably we measure mod
 
 ## Reinforcement learning environments
 
+### [SQL Recovery Bench](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench) · Can a coding model fix a query after seeing what went wrong?
+
+I ran Qwen2.5-Coder-0.5B-Instruct on 12 payment reconciliation tasks. It solved **3 of 12** immediately and **0 of 9** on retry. In one case it counted successful payments instead of failed ones. When told it returned six rows instead of ten, it added `LIMIT 10` and kept the same filter.
+
+The environment grades each query on eight synthetic SQLite databases. I replayed the final answers on 64 more databases per task. All three passing queries held up. One incorrect query also passed twice, showing how a single test database can give a misleading reward.
+
+[Replay the 12 tasks](https://dhiraj-satish-bhosale.github.io/sql-recovery-bench/) · [Inspect the model outputs](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench/blob/main/results.json) · [Reproduce the scores](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench#reproduce-without-a-gpu)
+
 ### [QueueBench](https://github.com/dhiraj-satish-bhosale/queuebench) · Can an agent get every label right and still mishandle every refund?
 
 A customer has already received a credit. An agent pays again, discovers the earlier credit, then marks the ticket resolved. The label is correct. The extra payment is still there.
@@ -25,6 +33,9 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 | [TorchEval #247](https://github.com/meta-pytorch/torcheval/pull/247) | A translation metric should ignore n-gram orders assigned zero weight. |
 | [Hugging Face Evaluate #940](https://github.com/huggingface/evaluate/pull/940) | Adding the same offset to predictions and targets should preserve R². |
 | [Prime Intellect Verifiers #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) | A UTF-8 byte order mark should have no effect on which tasks run. |
+| [Prime Intellect Verifiers #3593](https://github.com/PrimeIntellect-ai/verifiers/pull/3593) | Multilingual task and judge prompts should load consistently from UTF-8 files with or without a byte order mark. |
+
+**Robotics investigation** · In an isolated [JdeRobot recorder reproduction](https://github.com/JdeRobot/BehaviorMetrics/issues/761), one sensor event appeared in three consecutive samples. I asked how the recorder should represent events between callbacks.
 
 ## Machine learning
 
