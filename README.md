@@ -6,11 +6,11 @@ I build reinforcement learning environments and test how reliably we measure mod
 
 ### [SQL Recovery Bench](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench) · Can a coding model fix a query after seeing what went wrong?
 
-I ran Qwen2.5-Coder-0.5B-Instruct on 12 payment reconciliation tasks. It solved **3 of 12** immediately and **0 of 9** on retry. In one case it counted successful payments instead of failed ones. When told it returned six rows instead of ten, it added `LIMIT 10` and kept the same filter.
+I compared Qwen2.5-Coder-0.5B and two SmolLM2 instruction models on 12 payment reconciliation tasks. Qwen solved **3 of 12**. Neither SmolLM2 checkpoint solved a task. Across the three runs, **0 of 33 retries** fixed a failed answer.
 
-The environment grades each query on eight synthetic SQLite databases. I replayed the final answers on 64 more databases per task. All three passing queries held up. One incorrect query also passed twice, showing how a single test database can give a misleading reward.
+One query ignored the payments table entirely and still matched **19 of 64** extra databases because the expected answer was empty. The eight-database grader caught it. I built a [Prime Intellect Verifiers v1 plugin](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench#prime-intellect-verifiers-v1) to replay and score the model traces.
 
-[Replay the 12 tasks](https://dhiraj-satish-bhosale.github.io/sql-recovery-bench/) · [Inspect the model outputs](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench/blob/main/results.json) · [Reproduce the scores](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench#reproduce-without-a-gpu)
+[Replay 36 episodes](https://dhiraj-satish-bhosale.github.io/sql-recovery-bench/) · [Compare the models](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench/blob/main/COMPARISON.md) · [Reproduce the scores](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench#reproduce-without-a-gpu)
 
 ### [QueueBench](https://github.com/dhiraj-satish-bhosale/queuebench) · Can an agent get every label right and still mishandle every refund?
 
@@ -24,18 +24,19 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 
 ## Open-source work in ML and AI evaluation
 
-[Five ways an evaluation can go wrong](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md) covers the reproductions, tests and limitations behind these pull requests. Each link shows the current review status.
+[Five ways an evaluation can go wrong](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md) covers the reproductions, tests and limitations behind five of these contributions. Each link shows the current review status.
 
-| Project | What the proposed fix checks |
+| Project | What the fix checks |
 | --- | --- |
-| [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) · **Merged** | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [Prime Intellect Verifiers #3608](https://github.com/PrimeIntellect-ai/verifiers/pull/3608) | A taskset with a missing dependency should identify the missing module so users can correct the installation. |
 | [JdeRobot BehaviorMetrics #760](https://github.com/JdeRobot/BehaviorMetrics/pull/760) | Empty simulator records should add zero lane invasions to the score and map. |
 | [TorchEval #247](https://github.com/meta-pytorch/torcheval/pull/247) | A translation metric should ignore n-gram orders assigned zero weight. |
 | [Hugging Face Evaluate #940](https://github.com/huggingface/evaluate/pull/940) | Adding the same offset to predictions and targets should preserve R². |
 | [Prime Intellect Verifiers #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) | A UTF-8 byte order mark should have no effect on which tasks run. |
 | [Prime Intellect Verifiers #3593](https://github.com/PrimeIntellect-ai/verifiers/pull/3593) | Multilingual task and judge prompts should load consistently from UTF-8 files with or without a byte order mark. |
 
-**Robotics investigation** · In an isolated [JdeRobot recorder reproduction](https://github.com/JdeRobot/BehaviorMetrics/issues/761), one sensor event appeared in three consecutive samples. I asked how the recorder should represent events between callbacks.
+**Robotics investigation** · In an isolated [JdeRobot recorder reproduction](https://github.com/JdeRobot/BehaviorMetrics/issues/761), one sensor event appeared in three consecutive samples. My [draft fix and regression test](https://github.com/JdeRobot/BehaviorMetrics/pull/762) check that the next idle tick is empty and a fresh crossing still appears.
 
 ## Machine learning
 
