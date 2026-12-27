@@ -1,6 +1,8 @@
 # Dhiraj Bhosale
 
-I build reinforcement learning environments and test how reliably we measure model behavior. I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant.
+I study mechanical engineering at IIT Delhi and work as a quantitative research consultant at WorldQuant. I build reinforcement learning environments and test how financial models handle missing observations, forecast horizons and information that arrives late.
+
+[**Quantitative finance**](#quantitative-finance) · [**Three ways a time series can mislead a backtest**](finance-notes.md) · [**ML contributions**](#open-source-work-in-ml-and-ai-evaluation)
 
 ## Reinforcement learning environments
 
@@ -55,6 +57,17 @@ I combined a neural network with Monte Carlo Tree Search. The bot reached **2145
 [Try the chess challenge](https://dhiraj-satish-bhosale.github.io/chess-bot/) · [Watch games on Lichess](https://lichess.org/@/dhirajbhosale) · [128 training positions](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/data/positions.csv) · [Model comparisons](https://github.com/dhiraj-satish-bhosale/chess-bot/blob/main/METHODS.md)
 
 ## Quantitative finance
+
+### Open-source research and engineering
+
+| Project | Finding and proposed change |
+| --- | --- |
+| [Goldman Sachs GS Quant #449](https://github.com/goldmansachs/gs-quant/issues/449) · Issue | Appending a future observation changed a past clipped value from 8.196 to 9. I reported a four-row reproduction. |
+| [Microsoft Qlib #2472](https://github.com/microsoft/qlib/pull/2472) · PR | Use the observed periods consistently for compounded returns. Added six tests covering missing and zero returns. |
+| [sktime Kronos #12580](https://github.com/sktime/sktime/pull/12580) · PR | Generate intermediate financial bars before selecting forecast steps 2 and 5. Checked all four price columns with a small local neural network. |
+| [Mifos #835](https://github.com/openMF/mcp-mifosx/pull/835) · Draft | Handle nested banking records and skip missing account identifiers in the assistant’s suggested actions. |
+
+[Reproductions, assumptions and test limits](finance-notes.md)
 
 ### [BlackRock Hackathon at IIT Delhi](https://github.com/dhiraj-satish-bhosale/Blackrock-Hackathon)
 
