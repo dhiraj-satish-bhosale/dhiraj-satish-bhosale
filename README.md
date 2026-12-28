@@ -31,6 +31,7 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 | Project | What the fix checks |
 | --- | --- |
 | [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) · **Merged** | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [Nixtla utilsforecast #429](https://github.com/Nixtla/utilsforecast/pull/429) | Passing 95 instead of 0.95 for a forecast quantile can produce a negative loss. The proposed validation rejects invalid probabilities across five metrics. |
 | [Prime Intellect Verifiers #3608](https://github.com/PrimeIntellect-ai/verifiers/pull/3608) | A taskset with a missing dependency should identify the missing module so users can correct the installation. |
 | [JdeRobot BehaviorMetrics #760](https://github.com/JdeRobot/BehaviorMetrics/pull/760) | Empty simulator records should add zero lane invasions to the score and map. |
 | [TorchEval #247](https://github.com/meta-pytorch/torcheval/pull/247) | A translation metric should ignore n-gram orders assigned zero weight. |
@@ -38,7 +39,7 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 | [Prime Intellect Verifiers #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589) | A UTF-8 byte order mark should have no effect on which tasks run. |
 | [Prime Intellect Verifiers #3593](https://github.com/PrimeIntellect-ai/verifiers/pull/3593) | Multilingual task and judge prompts should load consistently from UTF-8 files with or without a byte order mark. |
 
-**Robotics investigation** · In an isolated [JdeRobot recorder reproduction](https://github.com/JdeRobot/BehaviorMetrics/issues/761), one sensor event appeared in three consecutive samples. My [draft fix and regression test](https://github.com/JdeRobot/BehaviorMetrics/pull/762) check that the next idle tick is empty and a fresh crossing still appears.
+**Robotics investigation** · In an isolated [JdeRobot recorder reproduction](https://github.com/JdeRobot/BehaviorMetrics/issues/761), one sensor event appeared in three consecutive samples. My [proposed fix and tests](https://github.com/JdeRobot/BehaviorMetrics/pull/762) check the recorded CSV for repeated crossings, idle ticks and a collision that arrives while the recorder writes a sample.
 
 ## Machine learning
 
@@ -63,6 +64,7 @@ I combined a neural network with Monte Carlo Tree Search. The bot reached **2145
 | Project | Finding and proposed change |
 | --- | --- |
 | [Goldman Sachs GS Quant #449](https://github.com/goldmansachs/gs-quant/issues/449) · Issue | Appending a future observation changed a past clipped value from 8.196 to 9. I reported a four-row reproduction. |
+| [Man Group ArcticDB #3723](https://github.com/man-group/ArcticDB/issues/3723) · Issue | Two trades an hour apart can both occur at 01:30 when clocks turn back. Reversing the filter inputs changed which timestamp the query returned. |
 | [Microsoft Qlib #2472](https://github.com/microsoft/qlib/pull/2472) · PR | Use the observed periods consistently for compounded returns. Added six tests covering missing and zero returns. |
 | [sktime Kronos #12580](https://github.com/sktime/sktime/pull/12580) · PR | Generate intermediate financial bars before selecting forecast steps 2 and 5. Checked all four price columns with a small local neural network. |
 | [Mifos #835](https://github.com/openMF/mcp-mifosx/pull/835) · Draft | Handle nested banking records and skip missing account identifiers in the assistant’s suggested actions. |

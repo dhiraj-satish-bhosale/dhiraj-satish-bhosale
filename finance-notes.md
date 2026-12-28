@@ -47,6 +47,8 @@ sparse = forecaster.predict(fh=[2, 5])
 pd.testing.assert_frame_equal(sparse, dense.iloc[[1, 4]], check_freq=False)
 ```
 
-I checked the wrapper with six offline tests and ran a separate CPU comparison using a tiny randomly initialized Kronos network and tokenizer on 20 five-minute bars. Open, high, low and close matched. The experiment checks alignment. It says nothing about trading performance or the accuracy of pretrained weights.
+I checked the wrapper with eight offline tests. Two cases came from review. One checks that a five-minute forecast can start at the next session instead of continuing overnight. The other checks that a business-day forecast starting from a Saturday keeps Monday as the first step.
+
+I also ran a separate CPU comparison using a tiny randomly initialized Kronos network and tokenizer on 20 five-minute bars. Open, high, low and close matched. The experiment checks alignment. It says nothing about trading performance or the accuracy of pretrained weights.
 
 These investigations and proposed changes were prepared with AI assistance. The linked upstream discussions show review and merge status.
