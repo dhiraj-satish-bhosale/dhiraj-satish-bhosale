@@ -64,7 +64,8 @@ I combined a neural network with Monte Carlo Tree Search. The bot reached **2145
 | Project | Finding and proposed change |
 | --- | --- |
 | [Goldman Sachs GS Quant #449](https://github.com/goldmansachs/gs-quant/issues/449) · Issue | Appending a future observation changed a past clipped value from 8.196 to 9. I reported a four-row reproduction. |
-| [Man Group ArcticDB #3723](https://github.com/man-group/ArcticDB/issues/3723) · Issue | Two trades an hour apart can both occur at 01:30 when clocks turn back. Reversing the filter inputs changed which timestamp the query returned. |
+| [Goldman Sachs GS Quant #450](https://github.com/goldmansachs/gs-quant/issues/450) · Issue | Adding a flat day changed a past basket value from 150.00 to 149.50. [Run the 12 calendar and fee cases](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/rebalance_check.py). |
+| [Man Group ArcticDB #3723](https://github.com/man-group/ArcticDB/issues/3723) · Issue and verification | Reversing filter inputs changed which 01:30 timestamp the query returned when clocks turned back. I [checked another contributor’s fix](https://github.com/man-group/ArcticDB/issues/3723#issuecomment-8182216427) across 32 cases in two time zones. |
 | [Microsoft Qlib #2472](https://github.com/microsoft/qlib/pull/2472) · PR | Use the observed periods consistently for compounded returns. Added six tests covering missing and zero returns. |
 | [sktime Kronos #12580](https://github.com/sktime/sktime/pull/12580) · PR | Generate intermediate financial bars before selecting forecast steps 2 and 5. Checked all four price columns with a small local neural network. |
 | [Mifos #835](https://github.com/openMF/mcp-mifosx/pull/835) · Draft | Handle nested banking records and skip missing account identifiers in the assistant’s suggested actions. |

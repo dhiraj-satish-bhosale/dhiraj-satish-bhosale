@@ -20,6 +20,21 @@ The first call returned **8.196**. With the fourth date included, the same third
 
 For a trailing feature, appending later bars should leave earlier values unchanged. Full-sample clipping can still be useful for retrospective analysis. The question for maintainers is how an explicit window should affect those two behaviors.
 
+### The same test catches a missing rebalance
+
+In [GS Quant #450](https://github.com/goldmansachs/gs-quant/issues/450), I started with 50 in each of two assets. One doubled in a week. The other stayed flat. Restoring equal weights means trading 25 on each side. At a synthetic 1% cost per side, that costs 0.50.
+
+| Last date supplied | Value on January 13 | First asset’s weight on January 13 |
+| --- | ---: | ---: |
+| January 13, the weekly rebalance | 150.00 | 66.7% |
+| January 14, both prices unchanged | 149.50 | 50.0% |
+
+The [schedule filter](https://github.com/goldmansachs/gs-quant/blob/3c41af62822a5aea08e9ccb6c6fa04306d3ee165/gs_quant/timeseries/backtesting.py#L98) excluded a rebalance exactly on the final date. At zero cost, both values were 150.00. Only the weights revealed the problem.
+
+The [reproduction](rebalance_check.py) runs six calendars at two fee levels. With GS Quant 2.5.1, six of the twelve cases revised earlier results. Those were the exact weekly, exact monthly and leap-day boundaries at both fee levels. Daily schedules and dates rolled forward to the next observation stayed stable. Including the final date in a local checkout kept all twelve stable.
+
+From this repository, run `uv run --python 3.11 rebalance_check.py`. Add `--strict` to exit with an error on any revision. The script uses synthetic prices and needs no market data credentials.
+
 ## 2. Did the portfolio earn zero, or is the observation missing?
 
 In [Qlib #2472](https://github.com/microsoft/qlib/pull/2472), I used an artificial three-period year to make the annualization easy to check. Multiplying 1.10 × 0.95 × 1.08 gives 1.1286.
@@ -47,7 +62,7 @@ sparse = forecaster.predict(fh=[2, 5])
 pd.testing.assert_frame_equal(sparse, dense.iloc[[1, 4]], check_freq=False)
 ```
 
-I checked the wrapper with eight offline tests. Two cases came from review. One checks that a five-minute forecast can start at the next session instead of continuing overnight. The other checks that a business-day forecast starting from a Saturday keeps Monday as the first step.
+I checked the wrapper with nine offline tests. Three cases came from review. A five-minute forecast can start at the next session without generating overnight bars. One business day from Saturday lands on Monday. One business hour from Sunday evening lands at 10 a.m. on Monday for a calendar that opens at 9 a.m.
 
 I also ran a separate CPU comparison using a tiny randomly initialized Kronos network and tokenizer on 20 five-minute bars. Open, high, low and close matched. The experiment checks alignment. It says nothing about trading performance or the accuracy of pretrained weights.
 
