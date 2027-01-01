@@ -1,4 +1,4 @@
-# Five ways an evaluation can go wrong
+# Six ways an evaluation can go wrong
 
 A translation metric returned a missing score. A driving simulator recorded three lane invasions on a clean trace. A reinforcement learning wrapper returned a value the wrapped environment would reject. In each case, a small example made it possible to check the result without training another model.
 
@@ -55,6 +55,24 @@ Adding the same constant leaves all residuals and deviations from the mean uncha
 [Prime Intellect Verifiers #3589](https://github.com/PrimeIntellect-ai/verifiers/pull/3589/files)
 
 A two-line exclusion file contains `t1` and `t2`. Save it with a UTF-8 byte order mark and the first entry can silently stop matching. With an index file, the same prefix can make a valid slice fail to parse. Reading with `utf-8-sig` consumes the optional signature. I checked both encodings and the 17 task-selection tests passed on Ubuntu.
+
+## 6. Check whether agents can switch together
+
+[PettingZoo #1707](https://github.com/Farama-Foundation/PettingZoo/pull/1707/files) · [Before](https://github.com/Farama-Foundation/PettingZoo/tree/1f174bbbe906e772c82709c7d69d1087af58e740) · [Proposed fix](https://github.com/dhiraj-satish-bhosale/PettingZoo/commit/d84b21b0197bb417caabc42f1cdec8600d9091b2)
+
+Two agents start at action 3. Each can take action 1 or 3. When both submit NaN, the outer wrapper picks a legal replacement uniformly. The inner wrapper repeats the previous action half the time. Each agent should switch with probability ½ × ½ = ¼. If the draws are independent, both should switch together about once in 16 trials.
+
+I ran seeds 0 through 4,095 once each on both the turn-based and parallel APIs with NumPy 2.5.5. Both APIs produced the same counts. Each row below describes one API.
+
+| Configuration | Both stayed | Only first switched | Only second switched | Both switched |
+| --- | ---: | ---: | ---: | ---: |
+| Expected under independence | 2,304 | 768 | 768 | 256 |
+| Original wrappers | 1,985 | 1,027 | 1,084 | **0** |
+| Separate random streams | 2,274 | 777 | 810 | **235** |
+
+The first agent switched in 25.1% of the original trials. That looked plausible on its own. The joint counts exposed the problem. Both wrappers started from the same child of the seed sequence, so the first agent’s repeat decision and the second agent’s replacement used overlapping random bits.
+
+The proposed fix gives the replacement wrapper its own stream. The regression tests check that all four outcomes occur over a fixed set of seeds. This experiment checks the specific coupling above. Replaying earlier experiments with the patch can change which actions replace NaNs.
 
 ## What I would check in a client evaluation
 

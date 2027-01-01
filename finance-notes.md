@@ -62,7 +62,9 @@ sparse = forecaster.predict(fh=[2, 5])
 pd.testing.assert_frame_equal(sparse, dense.iloc[[1, 4]], check_freq=False)
 ```
 
-I checked the wrapper with nine offline tests. Three cases came from review. A five-minute forecast can start at the next session without generating overnight bars. One business day from Saturday lands on Monday. One business hour from Sunday evening lands at 10 a.m. on Monday for a calendar that opens at 9 a.m.
+I checked the proposed wrapper with 14 offline tests. A five-minute grid cannot tell us when an exchange closes. By default, the patch rejects timestamps beyond the model’s forecast limit. With `use_absolute_calendar=True`, the caller supplies every future timestamp. I checked that the same 15:55 cutoff and next-day request generated exactly two bars at 09:00 and 09:05 with both 12 and 400 historical observations.
+
+Other cases check durations on five-minute periods and forecasts after a weekend. One business day from Saturday lands on Monday. One business hour from Sunday evening lands at 10 a.m. on Monday for a calendar that opens at 9 a.m.
 
 I also ran a separate CPU comparison using a tiny randomly initialized Kronos network and tokenizer on 20 five-minute bars. Open, high, low and close matched. The experiment checks alignment. It says nothing about trading performance or the accuracy of pretrained weights.
 

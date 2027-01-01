@@ -26,11 +26,12 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 
 ## Open-source work in ML and AI evaluation
 
-[Five ways an evaluation can go wrong](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md) covers the reproductions, tests and limitations behind five of these contributions. Each link shows the current review status.
+[Six ways an evaluation can go wrong](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md) covers the reproductions, tests and limitations behind six of these contributions. Each link shows the current review status.
 
 | Project | What the fix checks |
 | --- | --- |
 | [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) · **Merged** | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [PettingZoo #1707](https://github.com/Farama-Foundation/PettingZoo/pull/1707) | Two wrappers shared a random stream. Both agents switched together in 0 of 4,096 trials. With separate streams they switched together 235 times. [Experiment](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md#6-check-whether-agents-can-switch-together) |
 | [Nixtla utilsforecast #429](https://github.com/Nixtla/utilsforecast/pull/429) | Passing 95 instead of 0.95 for a forecast quantile can produce a negative loss. The proposed validation rejects invalid probabilities across five metrics. |
 | [Prime Intellect Verifiers #3608](https://github.com/PrimeIntellect-ai/verifiers/pull/3608) | A taskset with a missing dependency should identify the missing module so users can correct the installation. |
 | [JdeRobot BehaviorMetrics #760](https://github.com/JdeRobot/BehaviorMetrics/pull/760) | Empty simulator records should add zero lane invasions to the score and map. |
