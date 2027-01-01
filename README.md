@@ -4,6 +4,8 @@ I study mechanical engineering at IIT Delhi and work as a quantitative research 
 
 [**Quantitative finance**](#quantitative-finance) · [**Three ways a time series can mislead a backtest**](finance-notes.md) · [**ML contributions**](#open-source-work-in-ml-and-ai-evaluation)
 
+[**Precision checks in Alpaca and Uber CausalML**](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/precision-notes.md) · Two trades shared an ID after conversion to a DataFrame. A reversed ranking scored −1.4. I traced both errors and built a script to compare the original and proposed implementations.
+
 ## Reinforcement learning environments
 
 ### [SQL Recovery Bench](https://github.com/dhiraj-satish-bhosale/sql-recovery-bench) · Can a coding model fix a query after seeing what went wrong?
@@ -31,6 +33,7 @@ I built a Python environment that checks the evidence an agent inspected, the tr
 | Project | What the fix checks |
 | --- | --- |
 | [PettingZoo #1628](https://github.com/Farama-Foundation/PettingZoo/pull/1628) · **Merged** | A clipped continuous action must also have a dtype the RL environment accepts. |
+| [Uber CausalML #1580](https://github.com/uber/causalml/pull/1580) | Adding the same constant to every target should preserve the normalized Gini score. I verified the proposed fix against 972 small rankings, including ties. |
 | [PettingZoo #1707](https://github.com/Farama-Foundation/PettingZoo/pull/1707) | Two wrappers shared a random stream. Both agents switched together in 0 of 4,096 trials. With separate streams they switched together 235 times. [Experiment](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/evaluation-notes.md#6-check-whether-agents-can-switch-together) |
 | [Nixtla utilsforecast #429](https://github.com/Nixtla/utilsforecast/pull/429) | Passing 95 instead of 0.95 for a forecast quantile can produce a negative loss. The proposed validation rejects invalid probabilities across five metrics. |
 | [Prime Intellect Verifiers #3608](https://github.com/PrimeIntellect-ai/verifiers/pull/3608) | A taskset with a missing dependency should identify the missing module so users can correct the installation. |
@@ -64,6 +67,7 @@ I combined a neural network with Monte Carlo Tree Search. The bot reached **2145
 
 | Project | Finding and proposed change |
 | --- | --- |
+| [Alpaca #1027](https://github.com/alpacahq/alpaca-py/pull/1027) · PR | Preserve distinct large trade IDs when another symbol lacks an ID. Both regression cases failed before the fix. The patched SDK passed 1,280 offline tests. |
 | [Goldman Sachs GS Quant #449](https://github.com/goldmansachs/gs-quant/issues/449) · Issue | Appending a future observation changed a past clipped value from 8.196 to 9. I reported a four-row reproduction. |
 | [Goldman Sachs GS Quant #450](https://github.com/goldmansachs/gs-quant/issues/450) · Issue | Adding a flat day changed a past basket value from 150.00 to 149.50. [Run the 12 calendar and fee cases](https://github.com/dhiraj-satish-bhosale/dhiraj-satish-bhosale/blob/main/rebalance_check.py). |
 | [Man Group ArcticDB #3723](https://github.com/man-group/ArcticDB/issues/3723) · Issue and verification | Reversing filter inputs changed which 01:30 timestamp the query returned when clocks turned back. I [checked another contributor’s fix](https://github.com/man-group/ArcticDB/issues/3723#issuecomment-8182216427) across 32 cases in two time zones. |
